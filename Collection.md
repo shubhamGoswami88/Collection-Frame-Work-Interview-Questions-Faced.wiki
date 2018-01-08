@@ -39,8 +39,7 @@ By overriding equals() and hashCode() method we could use custom object as key i
            Employee emp=(Employee)obj;
            return (emp.id==this.id || emp.id.equals(this.id))
                                && (emp.name==this.name || emp.name.equals(this.name));        
-    }
-           
+    }       
     @Override
     public int hashCode(){
            int hash=(this.id==null ? 0: this.id.hashCode() ) +
