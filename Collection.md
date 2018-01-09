@@ -47,5 +47,33 @@ By overriding equals() and hashCode() method we could use custom object as key i
            return hash;
     }
 
+**how to implement fail fast iterator in java?**
+
+If you look at the code for a Collection implementation, lets pick ArrayList; we have a modCount variable declared in AbstractList:
+protected transient int modCount = 0;
+
+And then in each and every modifying method (for example remove) for the ArrayList we have
+public E remove(int index) {
+    rangeCheck(index);
+
+    modCount++;
+    //....
+
+So the modCount is only ever incremented; it is never decremented.
+
+In the Iterator we then have:
+final void checkForComodification() {
+    if (modCount != expectedModCount)
+        throw new ConcurrentModificationException();
+}
+
+Where expectedModCount is a snapshot of the modCount taken at Iterator creation.
+
+So if there is any modification to the underlying List while the same instance of an Iterator is in use then a ConcurrentModificationException will be thrown.
+
+I suppose there is a corner case where if you carried out enough modifications then the int would overflow and return to it's original value again - this would be a rather large number or modifications however; 232 to be precise.
+
+
+
 
 
