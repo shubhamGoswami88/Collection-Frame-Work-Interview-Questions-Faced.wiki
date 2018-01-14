@@ -31,4 +31,4 @@ dSet() method.
 
 **TreeSet ts = new TreeSet();**
 
-**Set syncSet = Collections.synchronziedSet(ts); **
+****Set syncSet = Collections.synchronziedSet(ts); ****
