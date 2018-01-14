@@ -3,9 +3,9 @@
 
 java.util.TreeSet is implementation class of SortedSet Interface. TreeSet has following important properties.
 
-    TreeSet implements the SortedSet interface so duplicate values are not allowed.
-    TreeSet does not preserve the insertion order of elements but elements are sorted by keys.
-    TreeSet does not allow to insert Heterogeneous objects. It will throw classCastException at Runtime if trying to add heterogeneous objects.
+   1.  TreeSet implements the SortedSet interface so duplicate values are not allowed.
+   2.  TreeSet does not preserve the insertion order of elements but elements are sorted by keys.
+   3.  TreeSet does not allow to insert Heterogeneous objects. It will throw classCastException at Runtime if trying to add heterogeneous objects.
     TreeSet is basically an implementation of a self-balancing binary search tree like Red-Black Tree. Therefore operations like add, remove and search take O(log n) time. And operations like printing n elements in sorted order takes O(n) time.
 
 Constructors:
