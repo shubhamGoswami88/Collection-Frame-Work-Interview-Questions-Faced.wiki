@@ -32,3 +32,14 @@ dSet() method.
 **TreeSet ts = new TreeSet();**
 
 **Set syncSet = Collections.synchronziedSet(ts); **
+
+
+Note: For empty tree-set, when you try to insert null as a first value, you will get NPE from JDK 7.From 1.7 onwards null is not at all accepted by TreeSet. However to JDK 6, null will be accepted as the first value, but any if we insert any more value in TreeSet, it will also throw NullPointerException.
+Hence it was considered as a bug and thus removed in JDK 7.
+
+Methods:
+TreeSet implements SortedSet so it has availability of all methods in Collection, Set, and SortedSet interfaces. Following are the methods in Treeset interface.
+
+    **void add(Object o): This method will add specified element according to some sorting order in TreeSet. Duplicate entries will not get added.**
+
+   ** boolean addAll(Collection c): This method will add all elements of specified Collection to the set. Elements in Collection should be homogeneous otherwise ClassCastException will be thrown.Duplicate Entries of Collection will not be added to TreeSet.**
