@@ -30,4 +30,5 @@ Implementation of TreeSet class is not synchronized. If there is need of synchro
 dSet() method.
 
 **TreeSet ts = new TreeSet();**
+
 **Set syncSet = Collections.synchronziedSet(ts); **
